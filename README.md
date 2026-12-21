@@ -8,7 +8,7 @@ The helper exposes a `total_increasing` sensor. Gas, energy and water sources wi
 
 ### Marketplace (preferred)
 
-Home Assistant's built-in Marketplace is available starting with **2026.11**. Earlier versions use HACS. This release supports Home Assistant **2026.10.0 or newer**; the regression suite runs against **2026.10.4**.
+Home Assistant's built-in Marketplace is available starting with **2026.11**. Earlier versions use HACS. This release supports Home Assistant **2026.10.0 or newer**; the regression suite uses the Home Assistant version pinned by `pytest-homeassistant` in `requirements_test.txt`.
 
 [![Open Smart Utility Meter in Marketplace or HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=haveyourphil&repository=homeassistant-smartutilitymeter&category=integration)
 
@@ -93,6 +93,8 @@ The helper retains its numeric accumulated state while the source is unavailable
 To permanently remove a helper, delete its config entry in Home Assistant. To remove the integration's code too, uninstall the repository through Marketplace/HACS and restart. Deleting entries is for intentional removal, **not installation-method changes or ordinary upgrades**.
 
 ## Development and releases
+
+Use a fresh Python 3.14.2+ environment. The official `pytest-homeassistant` plugin conflicts with the former `pytest-homeassistant-custom-component` plugin.
 
 ```sh
 python3.14 -m venv .venv

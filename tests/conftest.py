@@ -2,7 +2,7 @@
 
 import pytest
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.smart_utility_meter.const import DOMAIN
 
@@ -12,8 +12,8 @@ SOURCE_ATTRIBUTES = {"unit_of_measurement": "m³", "device_class": "gas"}
 
 
 @pytest.fixture(autouse=True)
-def custom_integrations(enable_custom_integrations, freezer):
-    """Enable our integration and make restore dates deterministic."""
+def freeze_test_time(freezer):
+    """Make restore dates deterministic."""
     freezer.move_to("2026-10-27 12:00:00+00:00")
 
 
