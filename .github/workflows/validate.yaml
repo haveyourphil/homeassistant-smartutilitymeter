@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   integration:
-    uses: haveyourphil/github-actions/.github/workflows/homeassistant-validate.yml@f8137200e757a25cfab6beb58f0934f72f772dd4
+    uses: haveyourphil/github-actions/.github/workflows/homeassistant-validate.yml@main
     with:
       domain: smart_utility_meter
   tests:
@@ -38,7 +38,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: haveyourphil/github-actions/workflow-lint@f8137200e757a25cfab6beb58f0934f72f772dd4
+      - uses: haveyourphil/github-actions/workflow-lint@main
 concurrency:
   group: validate-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
+
+  required:
+    name: CI required
+    if: always()
+    needs: [integration, tests, lint]
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require successful checks
+        env:
+          PASSED: ${{ needs.integration.result == 'success' && needs.tests.result == 'success' && needs.lint.result == 'success' }}
+        run: test "$PASSED" = true
